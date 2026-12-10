@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const services = [
   { number: "01", name: "Home repairs", detail: "Practical help for everyday fixes" },
   { number: "02", name: "Electrical", detail: "Connect with suitable service professionals" },
@@ -16,10 +18,10 @@ export default function Home() {
   return (
     <main>
       <header className="site-header">
-        <a className="brand" href="/" aria-label="MUNUS home">
+        <Link className="brand" href="/" aria-label="MUNUS home">
           <span className="brand-mark">M</span>
           <span>MUNUS</span>
-        </a>
+        </Link>
         <nav aria-label="Main navigation" className="main-nav">
           <a href="#services">Services</a>
           <a href="#how-it-works">How it works</a>
@@ -96,7 +98,7 @@ export default function Home() {
       </section>
 
       <footer className="site-footer">
-        <a className="brand brand-footer" href="/"><span className="brand-mark">M</span><span>MUNUS</span></a>
+        <Link className="brand brand-footer" href="/"><span className="brand-mark">M</span><span>MUNUS</span></Link>
         <p>The right service. The right provider. Coordinated intelligently.</p>
         <span>© {new Date().getFullYear()} MUNUS</span>
       </footer>

@@ -43,8 +43,11 @@ npm run build
 
 ## Brand foundation
 
-- Cloudy White: `#F4F6F3`
-- Midnight Teal: `#102B2A`
-- Electric Lime: `#C7F36B`
-- Mist Grey: `#E7ECE8`
-- Graphite Sage: `#52615D`
+MUNUS's selected working palette is **Celtic Blue and Ivory**, supported by Charcoal and White:
+
+- Celtic Blue (primary): `#246BCE`
+- Ivory (primary background): `#F5EFE3`
+- Charcoal (supporting text and dark surfaces): `#292720`
+- White (supporting surface): `#FFFFFF`
+
+Celtic Blue and Ivory are the defining brand pair. Charcoal and White are supporting neutrals. Do not reintroduce the superseded Cloudy White / Midnight Teal / Electric Lime palette or add another accent without design review.

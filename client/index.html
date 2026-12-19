@@ -94,7 +94,7 @@ symbol{overflow:visible}symbol *{fill:var(--f);stroke:var(--s);stroke-width:var(
 .stat{margin-top:16px;font:800 .9rem Manrope}.flow{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0;font:600 .9rem Manrope}.flow span{background:var(--ivory);padding:.5em 1em;border-radius:99px}
 form{background:var(--ivory);border-radius:24px;padding:28px;display:grid;gap:16px}
 label,legend{font-weight:700;font-size:.95rem}
-input[type=text],input[type=email],select,textarea{width:100%;font:inherit;padding:.7em .9em;border:2px solid #cdc4ae;border-radius:12px;background:#fff;color:var(--ink);margin-top:4px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;padding:.7em .9em;border:2px solid #cdc4ae;border-radius:12px;background:#fff;color:var(--ink);margin-top:4px}
 input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px #246bce44}
 [aria-invalid=true]{border-color:#b3261e!important}.err{color:#b3261e;font-size:.85rem;font-weight:600;display:block;min-height:1em}
 fieldset{border:0;padding:0}.opts{display:flex;gap:10px;margin-top:6px}.opts label{flex:1;background:#fff;border:2px solid #cdc4ae;border-radius:12px;padding:.6em 1em;cursor:pointer;display:flex;gap:8px;font-weight:500}.opts label:has(:checked){border-color:var(--blue);background:#e8f0fc}
@@ -190,6 +190,7 @@ footer{background:var(--ink);color:#fff;padding:56px 0 30px}footer .grid{grid-te
 <form id="wf" novalidate aria-label="MUNUS waitlist" style="color:var(--ink)">
 <div><label for="n">Name</label><input id="n" name="name" type="text" autocomplete="name" aria-describedby="e-n" required><span class="err" id="e-n"></span></div>
 <div><label for="e">Email address</label><input id="e" name="email" type="email" autocomplete="email" aria-describedby="e-e" required><span class="err" id="e-e"></span></div>
+<div><label for="pc">Phone number <span class="fine">(optional)</span></label><div style="display:grid;grid-template-columns:minmax(145px,.8fr) minmax(0,1.6fr);gap:8px"><select id="pc" name="phoneCountryCode" aria-label="Phone country code" autocomplete="tel-country-code"><option value="+260" selected>Zambia (+260)</option><option value="+243">DR Congo (+243)</option></select><input id="ph" name="phoneNumber" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="e.g. 97 123 4567" aria-describedby="e-ph"></div><span class="err" id="e-ph"></span></div>
 <fieldset><legend>I want to join as</legend><div class="opts"><label><input type="radio" name="role" value="Customer"> Customer</label><label><input type="radio" name="role" value="Contractor"> Contractor</label></div><span class="err" id="e-r"></span></fieldset>
 <div><label for="c">Country</label><select id="c" name="country" aria-describedby="e-c" required><option value="">Choose a country</option><option>Zambia</option><option>Democratic Republic of the Congo</option></select><span class="err" id="e-c"></span></div>
 <div><label for="s">Service category or description (optional)</label><textarea id="s" name="interest" rows="2" maxlength="300"></textarea></div>
@@ -303,13 +304,14 @@ F.addEventListener('submit',async ev=>{ev.preventDefault();fs.hidden=true;
  const d=Object.fromEntries(new FormData(F));const ok=[
  bad('n','e-n',d.name&&d.name.trim()?'':'Enter your name.'),
  bad('e','e-e',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email||'')?'':'Enter a valid email address, like name@example.com.'),
+  bad('ph','e-ph',!d.phoneNumber||/^[0-9().\s+-]{7,24}$/.test(d.phoneNumber.trim())?'':'Enter a valid phone number or leave it blank.'),
  bad('','e-r',d.role?'':'Choose Customer or Contractor.'),
  bad('c','e-c',d.country?'':'Choose your country.'),
  bad('k','e-k',d.consent?'':'Tick this box so we can contact you.')];
  if(ok.includes(false)){const f=$('[aria-invalid=true]');f&&f.focus();return}
  if(!CONFIG.waitlistEndpoint){msg('The waitlist isn’t open for sign-ups yet, so nothing was sent or stored. Please check back soon.','info');return}
  const b=$('#sb');b.disabled=true;b.textContent='Sending…';
- try{const r=await fetch(CONFIG.waitlistEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.name.trim(),email:d.email.trim(),role:d.role,country:d.country,interest:(d.interest||'').trim(),consent:true,submittedAt:new Date().toISOString()})});
+ try{const r=await fetch(CONFIG.waitlistEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.name.trim(),email:d.email.trim(),phone:d.phoneNumber&&d.phoneNumber.trim()?d.phoneCountryCode+d.phoneNumber.trim().replace(/[\s().-]/g,''):null,role:d.role,country:d.country,interest:(d.interest||'').trim(),consent:true,submittedAt:new Date().toISOString()})});
   if(!r.ok)throw new Error(r.status);F.reset();msg('You’re on the list. We’ll keep you posted as the pilot gets closer.','ok')}
  catch(e){msg('Something went wrong and your details weren’t saved. Please try again in a moment.','bad')}
  finally{b.disabled=false;b.textContent='Join the MUNUS Waitlist'}});

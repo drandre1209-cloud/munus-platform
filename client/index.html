@@ -19,7 +19,14 @@
 <meta name="twitter:image" content="https://munus.online/munus-social-card.svg">
 <meta name="twitter:image:alt" content="MUNUS connects customers with service providers in Zambia and the DRC.">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MUNUS","url":"https://munus.online/","description":"MUNUS is an intelligent service-dispatch network designed to connect customers who need services with contractors who provide them."}</script>
+<script type="application/ld+json">{
+"@context":"https://schema.org",
+"@graph":[
+{"@type":"Organization","@id":"https://munus.online/#organization","name":"MUNUS","url":"https://munus.online/","description":"MUNUS is an intelligent service-dispatch network being built to connect people who need services with contractors who provide them in Zambia and the Democratic Republic of the Congo."},
+{"@type":"WebSite","@id":"https://munus.online/#website","url":"https://munus.online/","name":"MUNUS","publisher":{"@id":"https://munus.online/#organization"},"inLanguage":"en-ZM"},
+{"@type":"WebPage","@id":"https://munus.online/#webpage","url":"https://munus.online/","name":"MUNUS | Service-Dispatch Network in Zambia & DRC","isPartOf":{"@id":"https://munus.online/#website"},"about":{"@id":"https://munus.online/#organization"},"inLanguage":"en-ZM"}
+]
+}</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:wght@500;600&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
@@ -198,7 +205,18 @@ footer{background:var(--ink);color:#fff;padding:56px 0 30px}footer .grid{grid-te
 <p class="fine">We ask only for what’s needed to contact you about the pilot. Your details are used for waitlist updates.</p>
 <button class="btn" id="sb" type="submit">Join the MUNUS Waitlist</button><div id="fs" role="status" hidden></div></form></div></section>
 
-<section id="faq"><div class="w" style="max-width:820px"><h2>Questions you might have</h2><div id="fq"></div></div></section>
+<section id="faq"><div class="w" style="max-width:820px"><h2>Questions you might have</h2><div id="fq">
+<details class="q" name="faq"><summary>What is MUNUS?</summary><p>MUNUS is an intelligent service-dispatch network being built for Zambia and the Democratic Republic of the Congo. It connects people who need services with contractors who provide them.</p></details>
+<details class="q" name="faq"><summary>How does MUNUS work?</summary><p>You describe the job and submit a request. Suitable contractors can discover it and send offers. You compare offers and can negotiate with counteroffers. A booking is confirmed only when both sides agree.</p></details>
+<details class="q" name="faq"><summary>Who can join MUNUS?</summary><p>If you need a service or provide one in Zambia or the DRC, you can join the waitlist. The first pilot is supervised, and we’ll share more about how people are invited as it gets closer.</p></details>
+<details class="q" name="faq"><summary>Is MUNUS for customers or contractors?</summary><p>Both. You choose the side that fits you when you join the waitlist.</p></details>
+<details class="q" name="faq"><summary>How do contractors submit offers?</summary><p>When the pilot opens, you’ll be able to see service requests that match your services and eligibility, then send an offer. Sending an offer doesn’t confirm a booking by itself.</p></details>
+<details class="q" name="faq"><summary>Can customers negotiate offers?</summary><p>Yes. You can review proposals, talk through the details and make counteroffers. A booking is only confirmed when both sides agree.</p></details>
+<details class="q" name="faq"><summary>When is MUNUS expected to open?</summary><p>We’re planning to open the first pilot on <span data-date>12 February 2027</span>, subject to pilot readiness and the required review and approvals. That’s a planned date, not a guarantee.</p></details>
+<details class="q" name="faq"><summary>Will MUNUS support English and French?</summary><p>English and French support are planned product capabilities. They aren’t available yet.</p></details>
+<details class="q" name="faq"><summary>Will payments be available at the beginning?</summary><p>The initial pilot is planned to begin without platform payment processing or platform fees. That’s an arrangement for the pilot, not a permanent commercial policy.</p></details>
+<details class="q" name="faq"><summary>Is MUNUS already fully operational?</summary><p>No. This is a public preview and waitlist. The full experience isn’t live yet, and not every service category, location or feature is available.</p></details>
+</div></div></section>
 </main>
 
 <footer><div class="w"><div class="grid"><div><svg width="56" height="56" role="img" aria-label="MUNUS"><use href="#lg"/></svg><p style="margin-top:12px;max-width:26em">MUNUS — The Intelligent Service-Dispatch Network. Connecting people who need services with people who provide them.</p></div>
@@ -281,18 +299,6 @@ function dstep(){if(dn>=DM.length)return;const m=DM[dn++],d=document.createEleme
 $('#dn').onclick=dstep;$('#dr').onclick=()=>{dn=0;ch.innerHTML='';$('#dn').hidden=false;$('#dr').hidden=true;dstep()};dstep();
 
 /* FAQ */
-const FQ=[
-['What is MUNUS?','MUNUS is an intelligent service-dispatch network being built for Zambia and the Democratic Republic of the Congo. It connects you with people who need services, or with contractors who provide them.'],
-['How does MUNUS work?','You describe the job and submit a request. Suitable contractors can discover it and send offers. You compare offers and can negotiate with counteroffers. A booking is confirmed only when both sides agree.'],
-['Who can join?','If you need a service or provide one in Zambia or the DRC, you can join the waitlist. The first pilot is supervised, and we’ll share more about how people are invited as it gets closer.'],
-['Is MUNUS for customers or contractors?','Both. You choose the side that fits you when you join the waitlist.'],
-['How do contractors submit offers?','When the pilot opens, you’ll be able to see service requests that match your services and eligibility, then send an offer. Sending an offer doesn’t confirm a booking by itself.'],
-['Can customers negotiate offers?','Yes. You can review proposals, talk through the details and make counteroffers. A booking is only confirmed when both sides agree.'],
-['When is MUNUS expected to open?','We’re planning to open the first pilot on <span data-date></span>, subject to pilot readiness and the required review and approvals. That’s a planned date, not a guarantee.'],
-['Will MUNUS support English and French?','English and French support are planned product capabilities. They aren’t available yet.'],
-['Will payments be available at the beginning?','The initial pilot is planned to begin without platform payment processing or platform fees. That’s an arrangement for the pilot, not a permanent commercial policy.'],
-['Is MUNUS already fully operational?','No. This is a public preview and waitlist. The full experience isn’t live yet, and not every service category, location or feature is available.']];
-$('#fq').innerHTML=FQ.map(([q,a])=>'<details class="q" name="faq"><summary>'+q+'</summary><p>'+a+'</p></details>').join('');
 $$('[data-date]').forEach(e=>e.textContent=new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:CONFIG.tz}).format(T));
 
 /* Waitlist: validates, and only reports success after a real server response */
